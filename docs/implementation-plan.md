@@ -16,11 +16,14 @@ Build and validate one vertical slice at a time. Use clearly synthetic map data 
 
 ### Milestone 1: Define the map domain model
 
+**Status: Complete.** The contract is defined in `apps/mobile/src/domain/map.ts`
+and documented in `docs/map-domain-model.md`.
+
 - Define stable IDs and types for campus, building, floor, location, geometry, routing nodes, routing edges, and connectors.
 - Specify the map schema version, coordinate units/origin, and how locations resolve to routing nodes.
 - Keep the data model independent of the UI and future events backend.
 
-**Exit check:** Types and documentation make the map structure unambiguous; invalid references can be rejected.
+**Exit check:** Types and documentation make the map structure unambiguous; runtime reference validation is implemented in Milestone 2.
 
 ### Milestone 2: Add synthetic map data and validation
 

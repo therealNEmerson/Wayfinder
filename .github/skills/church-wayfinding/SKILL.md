@@ -250,7 +250,13 @@ For each implementation task:
 
 Do not claim a real church map or route is accurate until validated on site.
 
-## 11. TSX file organization
+## 11. Decision-led collaboration
+
+The user wants to guide consequential product and domain decisions. When a task shapes types, data structures, or behavior, do not silently choose the contract. Use the `ask_user` tool to elicit preferences as those decisions arise; offer a recommended default and explain its trade-offs. Keep questions focused, batch only closely related decisions, and do not repeat settled choices. If the user declines, choose a simple reversible default, state it, and document it. Never assume church-specific facts.
+
+For the map domain model milestone, also follow `.github/skills/map-domain-model/SKILL.md`.
+
+## 12. TSX file organization
 
 When modifying a `*.tsx` file, organize it in this order:
 1. Imports.

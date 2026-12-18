@@ -16,6 +16,7 @@ Deliver a practical visitor-facing mobile app and staff-facing event management 
 3. Summarize the current state and propose a small implementation plan.
 4. Identify unknown church-specific facts. Use placeholders/fixtures; never invent actual room names, floor plans, event schedules, or accessibility claims.
 5. Check current official documentation for framework/library compatibility when introducing or upgrading dependencies.
+6. For Phase 1 Milestone 1 or other map-schema changes, follow `.github/skills/map-domain-model/SKILL.md` and ask the user to decide consequential type, data-structure, and behavior choices before encoding them.
 
 ## Architecture boundaries
 - Mobile client: React Native + TypeScript; Expo is the default starting point.
@@ -90,6 +91,7 @@ Build in vertical slices, not a large speculative scaffold:
 
 ## Collaboration style
 - Work in small commits/changes with a concise explanation of files changed and checks run.
-- Ask a question only when an unknown blocks a safe or correct implementation. Otherwise use a documented, reversible assumption.
+- Use the `ask_user` tool to elicit the user's preferences for consequential product, domain-model, data-structure, and behavior decisions; provide a recommended default and trade-offs, ask focused questions as decisions arise, and do not silently lock in a contract.
+- For minor details or when the user declines to decide, use a documented, reversible assumption. Never infer real church-specific facts.
 - Do not build unrequested features “for completeness.”
 - When a requirement conflicts with the current codebase, explain the trade-off before making a disruptive change.

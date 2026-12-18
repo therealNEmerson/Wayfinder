@@ -5,15 +5,17 @@ This folder contains GitHub Copilot guidance for building the church campus wayf
 ## Files
 
 - `.github/copilot-instructions.md` — repository-wide implementation rules and architectural defaults.
+- `.github/agents/church-wayfinding-project-manager.agent.md` — milestone coordination, skill selection, and user decision facilitation.
 - `.github/agents/church-wayfinding.agent.md` — a task-focused Copilot agent definition.
 - `.github/skills/church-wayfinding/SKILL.md` — detailed project domain, architecture, workflows, security, and testing guidance.
+- `.github/skills/map-domain-model/SKILL.md` — decision-led guidance for designing and implementing map domain types and schema.
 
 ## How to use
 
 1. Copy these files into the root of your application repository, preserving the `.github` paths.
 2. Open the repository in VS Code with GitHub Copilot enabled.
-3. Select the `church-wayfinding-builder` agent for implementation tasks (if your Copilot client supports custom agents).
-4. Ask it to inspect the repository and propose the first small implementation slice before generating a large scaffold.
+3. Select the `church-wayfinding-project-manager` agent to coordinate milestones, choose relevant skills, and surface decisions for your input.
+4. Use the `church-wayfinding-builder` agent for direct implementation tasks or when the project manager delegates a bounded coding slice (if your Copilot client supports custom agents).
 5. Replace sample map data with verified church-provided information when available.
 
 ## Important assumptions

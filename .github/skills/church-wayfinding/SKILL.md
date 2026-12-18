@@ -249,3 +249,11 @@ For each implementation task:
 7. List any unresolved decisions or required church-provided information.
 
 Do not claim a real church map or route is accurate until validated on site.
+
+## 11. TSX file organization
+
+When modifying a `*.tsx` file, organize it in this order:
+1. Imports.
+2. Styles near the top of the file.
+3. Helper functions that live outside the component, after the styles.
+4. The main exported component function at the bottom of the file.

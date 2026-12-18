@@ -25,3 +25,5 @@ This folder contains GitHub Copilot guidance for building the church campus wayf
 - Map geometry can remain developer-managed in the initial MVP; staff event management is the first admin requirement.
 
 These files describe a recommended starting architecture, not a claim that dependencies, services, or licensing terms will remain unchanged. Verify current official documentation and pricing before implementation/deployment.
+
+The mobile app is managed with pnpm. Run app commands from the repository root with `pnpm --dir apps/mobile ...`; `apps/mobile/pnpm-lock.yaml` is the authoritative dependency lockfile.

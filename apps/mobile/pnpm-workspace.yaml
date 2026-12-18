@@ -1,0 +1,3 @@
+allowBuilds:
+  # Metro uses this native watcher for local development.
+  '@parcel/watcher': true

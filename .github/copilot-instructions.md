@@ -75,6 +75,7 @@ Map geometry and routing graph are related but distinct:
 ## Engineering practices
 - Inspect the existing repository before choosing structure or replacing dependencies.
 - Implement in small, working increments. Keep the app runnable after each increment.
+- In `*.tsx` files, keep imports first, styles near the top, helper functions outside the component after the styles, and the main exported component function at the bottom.
 - Use strict TypeScript where practical; avoid `any` unless justified.
 - Share domain types and validation between mobile/admin where feasible.
 - Add unit tests for routing, map validation, event validation, and permission-sensitive behavior.

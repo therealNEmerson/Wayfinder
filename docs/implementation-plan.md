@@ -6,6 +6,8 @@ Build and validate one vertical slice at a time. Use clearly synthetic map data 
 
 ### Milestone 0: Create a runnable project baseline
 
+**Status: Complete (2026-12-16).** Expo SDK 58 and TypeScript are set up in `apps/mobile`, with lint, type-check, and Jest smoke-test commands.
+
 - Set up the Expo + TypeScript mobile app using an Expo-supported React Native version.
 - Add the minimum scripts for running, type-checking, and testing.
 - If shared packages are used, smoke-test that Expo resolves them correctly.

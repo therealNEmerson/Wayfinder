@@ -9,9 +9,9 @@ describe walkable connections.
 
 - `CampusMapData` is a flat, versioned collection of campuses, buildings,
   floors, locations, drawing features, routing nodes, and routing edges.
-- Relationships use entity-specific branded string IDs. They serialize as
-  ordinary strings; IDs stay stable through display-name changes and are not
-  reused when an entity becomes inactive.
+- Relationships use entity-specific branded string IDs. Location IDs use
+  UUID/GUID values and serialize as ordinary strings. IDs stay stable through
+  display-name or floor changes and are not reused when an entity becomes inactive.
 - `Building` references its `Campus`; `Floor` references its `Building`;
   `Location` references its `Floor` and exactly one destination `RoutingNode`.
   The location and its routing node must refer to the same floor.

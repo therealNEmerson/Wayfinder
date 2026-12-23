@@ -2,6 +2,33 @@
 
 Build and validate one vertical slice at a time. Use clearly synthetic map data until the church provides and verifies real details.
 
+## Settled MVP decisions
+
+- Start with Milestones 0–3, then add destination discovery and routing.
+- Use a clearly fictional synthetic campus with two buildings, varied floors, and
+  explicit stairs, elevator, ramp, and outdoor cross-building test connections.
+- Make destination search the primary visitor entry point, with event discovery
+  as another way to choose a destination.
+- Allow a visitor to select a manual start or scan a wall QR that identifies a
+  canonical location. Unknown, expired, or inactive QR locations fall back to
+  manual start selection. QR handling is ephemeral and does not collect identity
+  or scan analytics.
+- Offer the standard route as the default and an accessible route as an alternate
+  when applicable. A standard route may include edges of unknown accessibility
+  with disclosure; an accessible route requires every edge to be accessible.
+- Use UUID/GUID values as stable location IDs. IDs are generated once and are
+  never reused. Location names are display labels, not identifiers.
+- Keep canonical location ownership with bundled map updates. Staff select from
+  existing canonical locations and cannot publish events for missing or inactive
+  locations. Historical event location references remain identifiable.
+- Keep MVP events as one-time records associated with exactly one location.
+  Recurrence is deferred. Event start/end values use UTC storage and local-time
+  entry/display for the church.
+- Use one staff role for event create, edit, publish, unpublish, and archive
+  workflows. Deletion is an archive operation, not immediate permanent removal.
+- Keep live events online-only in the MVP. The bundled map and routing remain
+  available offline. Draft and unpublished events are never visitor-readable.
+
 ## Phase 1 — Foundation and map prototype
 
 ### Milestone 0: Create a runnable project baseline
@@ -28,6 +55,10 @@ and documented in `docs/map-domain-model.md`.
 ### Milestone 2: Add synthetic map data and validation
 
 - Create a small, clearly labeled sample map fixture—not a representation of the actual church.
+- Use two synthetic buildings, two floors in the main building, and one floor in
+  the secondary building.
+- Include explicit test connectors for stairs, elevator, ramp, and outdoor
+  cross-building travel.
 - Validate unique IDs, floor/building references, geometry bounds, routing-edge references, and connector metadata.
 - Add focused tests for valid and invalid fixtures.
 
@@ -47,6 +78,8 @@ and documented in `docs/map-domain-model.md`.
 
 - Add destination search and map selection.
 - Let visitors choose a known starting point manually.
+- Support wall-QR starts for a canonical UUID location ID, with manual fallback
+  for unknown or inactive locations.
 - Highlight the selected destination.
 
 **Exit check:** A destination can be found and selected without needing to understand the map schema.
@@ -55,6 +88,8 @@ and documented in `docs/map-domain-model.md`.
 
 - Add Dijkstra over explicit walkable connections.
 - Include accessibility eligibility and explicit floor/building connectors.
+- Present a standard route by default and an accessible alternate when available.
+- Treat unknown accessibility as disclosed rather than accessible.
 - Test same-floor routes, inaccessible edges, disconnected/no-route cases, floor changes, and cross-building routes.
 
 **Exit check:** Routes follow graph edges only; impossible routes return a useful no-route result.
@@ -72,6 +107,8 @@ and documented in `docs/map-domain-model.md`.
 ### Milestone 7: Define the location and event contract
 
 - Decide how the backend’s event `location_id` stays aligned with canonical map location IDs.
+- Use UUID/GUID location IDs generated once and never reused.
+- Keep location catalog maintenance separate from staff event publishing.
 - Add Supabase migrations, event constraints, and Row Level Security (RLS).
 - Test published-only anonymous reads and staff-only mutations.
 
@@ -80,16 +117,18 @@ and documented in `docs/map-domain-model.md`.
 ### Milestone 8: Show live events in the visitor app
 
 - Add published-event listing and event details with a directions action.
-- Handle loading, empty, network-error, and offline/stale-data states as appropriate.
+- Handle loading, empty, network-error, and offline states as appropriate.
+- Keep event discovery online-only; do not cache stale events in the MVP.
 - Verify publishing or editing an event changes visitor content without an app release.
 
 **Exit check:** Events resolve to mapped locations by stable ID and can launch the route flow.
 
 ### Milestone 9: Build staff event management
 
-- Add staff sign-in and create/edit/publish/unpublish/delete workflows.
+- Add staff sign-in and create/edit/publish/unpublish/archive workflows.
 - Use a location picker populated from the canonical catalog.
 - Make validation errors and destructive actions clear.
+- Use one staff role in the MVP.
 
 **Exit check:** Authorized staff can manage events end-to-end, while database policies—not just hidden UI controls—enforce permissions.
 
